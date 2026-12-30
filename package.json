@@ -1,0 +1,14 @@
+{
+  "name": "up-c03-advd-ova1",
+  "version": "1.0.0",
+  "description": "Curso OVA: Visualización de Datos Organizacionales: Análisis Exploratorio, Diseño Perceptual e Integridad",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "node build.js && node scripts/servir.js",
+    "start": "node scripts/servir.js",
+    "build": "node build.js",
+    "test": "node build.js && node scripts/verificar.js",
+    "zip": "node build.js && node scripts/zip.js"
+  }
+}

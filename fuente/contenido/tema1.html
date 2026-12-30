@@ -1,0 +1,438 @@
+<link rel="stylesheet" href="assets/css/c03-ova1.css">
+      <header class="ova-screen__head" data-reveal>
+        <div class="ova-screen__eyebrow">Tema {{NUM}}</div>
+        <h1 class="ova-screen__title">Fundamentos de visualización</h1>
+      </header>
+
+      <figure class="ova-foto-ancha up-foto-ancha" data-reveal><img src="assets/img/curso/02_img_analiticadescriptivayvisualizaciondedatos.webp" alt="Un hombre con lentes y un marcador rojo en la mano explica algo a dos personas, junto a un tablero con gráficos." loading="lazy" decoding="async" width="1600" height="591"></figure>
+      <p data-reveal>Si has participado en una reunión directiva, es probable que hayas visto cómo un gráfico cambia el rumbo de una conversación en segundos: alguien señala una barra, otra persona discute un color y la decisión se toma sobre lo que la imagen sugirió, no siempre sobre lo que los datos decían. Esa fuerza es la razón por la que la visualización ocupa un lugar central en la analítica descriptiva, y también la razón por la que exige criterio. Este primer tramo de contenido se ocupa de ese criterio: cómo percibimos lo que vemos, con qué atributos visuales codificamos los datos, qué escalas hacen válida una comparación y cómo se elige un tipo de gráfico a partir de la pregunta que debe responder.</p>
+      <p data-reveal>A lo largo de estas páginas desarrollarás la capacidad de analizar principios de percepción, variables visuales, escalas y tipos de gráfico para seleccionar representaciones congruentes con el propósito analítico. No se trata de memorizar un catálogo de gráficos ni de aprender comandos de una herramienta; se trata de razonar como analista antes de abrir cualquier software: qué decisión está en juego, qué tipo de dato la sostiene, qué comparación debe facilitarse y qué representación la comunica con la menor pérdida posible.</p>
+      <p data-reveal>El recorrido avanza en cinco pasos encadenados. Primero verás cómo opera la percepción visual y por qué la atención se dirige a unos elementos antes que a otros; después, cómo los canales visuales codifican magnitudes y categorías con distinta precisión; luego, cómo el tipo de dato y la escala condicionan lo que puede compararse; a continuación, cómo se selecciona el tipo de gráfico según la pregunta analítica; y, por último, cómo se alinea todo lo anterior con el propósito del análisis y con la audiencia. Cada paso incorpora ejemplos de decisiones de negocio en organizaciones mexicanas y latinoamericanas, errores frecuentes y criterios para comprobar que una representación es adecuada.</p>
+      <p data-reveal>Te espera una semana de lectura activa: contrastarás pares de representaciones, resolverás una situación de decisión y verificarás tu comprensión en el quiz. En el foro, elige uno de los detonadores y argumenta con un ejemplo de tu práctica profesional. Lo que aprendas aquí será la base de todo lo que sigue: la exploración de datos, la auditoría de integridad visual, el diseño de tableros y la comunicación ejecutiva parten de saber elegir bien la representación.</p>
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>El caso en esta semana</h3>
+      <p data-reveal>La directora comercial de Distribuidora Sierra Norte te entrega el reporte de 45 láminas que recibe el comité directivo y el inventario de datos disponibles. Antes de abrir la base de ventas te pide algo concreto: una lista de las preguntas que la vista ejecutiva debe responder y, para cada una, el tipo de dato que la sostiene y la representación que conviene. Al hojear las láminas encuentras gráficos de pastel con doce categorías, líneas que unen regiones como si fueran meses, ejes que comienzan en valores arbitrarios y colores que cambian de significado de un área a otra. La directora no quiere todavía un rediseño; quiere criterios. Tu entrega en este tramo es un inventario breve de preguntas de negocio con la representación propuesta para cada una y la razón perceptual que la justifica.</p>
+      <p data-reveal>¿Por qué dos gráficos construidos con los mismos datos pueden llevar a conclusiones distintas? ¿Qué ve una persona en los primeros segundos frente a una lámina y qué deja de ver? ¿Por qué un gráfico de barras permite comparar con precisión mientras un gráfico de pastel apenas sugiere proporciones? ¿Qué convierte una comparación visual en una comparación válida? Estas preguntas, que parecen de diseño, son en realidad preguntas de análisis: cada decisión sobre cómo representar un dato es una decisión sobre qué podrá concluir quien lo mire.</p>
+      <p data-reveal>Para quien se forma en <em>Business Analytics</em>, estas preguntas tienen una consecuencia directa. Los directivos rara vez leen tablas completas ni revisan el código de un análisis; leen representaciones. Si la representación favorece una lectura equivocada, la decisión será equivocada aunque los datos sean impecables. Por eso el nivel de posgrado exige algo más que producir gráficos: exige justificar cada elección con criterios perceptuales y analíticos, anticipar cómo será leída y reconocer cuándo una alternativa comunica mejor.</p>
+      <p data-reveal>El tema se organiza en cinco subtemas que se encadenan de lo perceptual a lo decisional. El primero explica cómo la atención visual procesa ciertos atributos antes que otros y qué significa jerarquizar sin manipular. El segundo presenta los canales visuales con los que se codifican los datos y su precisión relativa. El tercero vincula el tipo de dato con la escala y la codificación válidas. El cuarto convierte lo anterior en un método para seleccionar el tipo de gráfico según la pregunta analítica. El quinto cierra el circuito al relacionar propósito, mensaje, nivel de detalle y representación, y examina casos en los que un gráfico correcto resulta inútil para decidir.</p>
+      <p data-reveal>Al terminar la lectura dispondrás de un conjunto de criterios aplicables a cualquier reporte: identificar la pregunta antes de elegir el gráfico, codificar las magnitudes con los canales más precisos, declarar las escalas que hacen válida una comparación y verificar la elección contra una alternativa. Esos criterios te acompañarán en la exploración de datos, en la auditoría de reportes existentes y en el diseño de tableros para audiencias directivas.</p>
+      <section class="up-seccion" id="tema1-1" data-reveal>
+        <h2 class="up-seccion__titulo">1.1 Percepción visual y atención</h2>
+      </section>
+
+      <p data-reveal>Toda representación de datos es, antes que un objeto analítico, un objeto que alguien mira. Lo que esa persona concluya depende de cómo su sistema visual procesa la imagen, y ese procesamiento no es neutral: algunos atributos se detectan casi de inmediato, otros exigen esfuerzo, y la cantidad de elementos que podemos sostener en la mente al mismo tiempo es limitada. Comprender esos mecanismos es el punto de partida para seleccionar representaciones que apoyen decisiones, porque permite anticipar qué leerá primero una audiencia directiva y qué podría pasar por alto.</p>
+      <div class="ova-destacados ova-destacados--oscuro ova-destacados--marca" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:eye-outline"></iconify-icon></span>
+          <div><h4 class="ova-destacado__titulo"><strong>Situación de partida</strong></h4><p>Piensa en una situación habitual. Una gerente de operaciones abre una lámina con doce indicadores dispuestos en una cuadrícula, cada uno con su gráfico, su color y su etiqueta. Dispone de treinta segundos antes de que la reunión avance. Lo que su mirada captura en ese lapso no es el conjunto de doce cifras, sino aquello que sobresale: la celda roja, la barra más alta, la línea que cae. Si el diseño hizo sobresalir lo que importa para la decisión, la lámina cumplió su función; si hizo sobresalir un elemento irrelevante, la decisión se tomará sobre una impresión. Ese es el problema que la percepción visual plantea a la analítica.</p></div>
+        </div>
+      </div>
+      <p data-reveal>El concepto que explica esa captura inicial es la <strong>atención preatentiva</strong>: la capacidad del sistema visual para detectar ciertas características de una escena en una fracción de segundo, antes de que la atención consciente se dirija a un punto. Dicho con palabras sencillas, hay cosas que vemos sin buscarlas. Las investigaciones sobre percepción aplicada a la visualización identifican un conjunto de atributos que producen este efecto de resalte inmediato: el matiz y la intensidad del color, el tamaño, la orientación, la posición, el movimiento y el aislamiento de un elemento respecto del resto (Healey y Enns, 2012). Cuando un solo elemento difiere del conjunto en uno de esos atributos, se detecta sin esfuerzo; cuando la diferencia exige combinar dos atributos a la vez, como buscar la barra que es a la vez roja y alta, la búsqueda se vuelve lenta y secuencial.</p>
+      <p data-reveal>Para el analista, este conocimiento sirve para una decisión concreta: qué destacar y qué dejar en segundo plano.</p>
+      <p data-reveal>Observa en el siguiente comparativo cómo el mismo principio puede facilitar o entorpecer la lectura de un reporte.</p>
+      <h3 class="ova-rotulo" data-reveal>El mismo principio de resalte, bien y mal aplicado</h3>
+      <!-- DESVIACIÓN DEL DI: el Word escribe primero el acierto y después el error; el orden se conserva y los colores siguen al texto (✓ primero, ✕ después). -->
+      <div class="ova-vs ova-vs--error-acierto c03-vs-acierto-error" data-reveal>
+        <div class="ova-vs__card"><span class="ova-vs__card-tag"><strong>Resalte bien aplicado</strong></span><p>En un reporte de rotación de personal con tres plantas, por ejemplo, destacar en color la planta cuya rotación superó el umbral y mantener las otras dos en gris permite que el comité vea el problema antes de leer una sola cifra.</p></div>
+        <div class="ova-vs__divider">VS</div>
+        <div class="ova-vs__card ova-vs__card--alt"><span class="ova-vs__card-tag"><strong>Resalte mal aplicado</strong></span><p>El mismo principio, mal aplicado, produce el efecto contrario: si cada planta recibe un color saturado distinto, ninguna sobresale y la lectura regresa al esfuerzo consciente.</p></div>
+      </div>
+      <p data-reveal>Retomando el término, la atención preatentiva es el recurso que permite dirigir la mirada; usarlo exige elegir un único atributo de resalte y un único elemento destacado por mensaje.</p>
+      <p data-reveal>El segundo mecanismo es la <strong>jerarquía perceptual</strong>, es decir, el orden en que los elementos de una imagen reclaman la atención. Los elementos grandes se leen antes que los pequeños; los de alto contraste, antes que los tenues; los aislados, antes que los agrupados; los situados arriba y a la izquierda, antes que los del extremo inferior derecho en culturas de lectura occidental. A esto se suman los principios de agrupamiento que la psicología de la Gestalt describió hace un siglo y que siguen operando en cualquier tablero: percibimos como un conjunto los elementos próximos, los similares en forma o color y los que comparten una línea continua. Franconeri et al. (2021) sintetizan la evidencia reciente sobre estos principios y muestran que la mayoría de los errores de lectura de gráficos se explican por una jerarquía visual que no coincide con la jerarquía del mensaje.</p>
+      <p data-reveal>El tercer mecanismo es la <strong>carga visual</strong>, que remite al límite de la memoria de trabajo: podemos sostener simultáneamente unos pocos elementos, no decenas. Cuando una lámina exige comparar diez series de colores parecidos, el lector no compara; alterna entre leer la leyenda y buscar la línea, y pierde el hilo. La literatura práctica de comunicación con datos describe este fenómeno como ruido o desorden visual y propone eliminarlo de manera sistemática (Knaflic, 2019; Schwabish, 2021). La idea no es nueva: la noción de maximizar la proporción de tinta dedicada a los datos frente a la decoración proviene de Tufte (2001) y sigue siendo un criterio útil para revisar cualquier representación.</p>
+      <p data-reveal>La <strong>Figura 1</strong> reúne los tres mecanismos que acabas de revisar, para que observes cómo se relacionan.</p>
+      <figure class="ova-figura ova-figura--plana ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/01_fig_analiticadescriptivayvisualizaciondedatos.webp" alt="Tres mecanismos de la percepción visual, como variables de una misma decisión: atención preatentiva, hay cosas que vemos sin buscarlas; jerarquía perceptual, el orden en que los elementos de una imagen reclaman la atención; y carga visual, el límite de la memoria de trabajo." loading="lazy" decoding="async" width="1600" height="795">
+        <figcaption class="ova-figura__leyenda"><strong>Figura 1</strong><br><em>Tres mecanismos de la percepción visual</em></figcaption>
+      </figure>
+      <p data-reveal>Estos tres mecanismos interactúan y, por ello, conviene tratarlos como variables de una misma decisión. A continuación se clasifican los atributos que el sistema visual procesa de manera inmediata, con su uso recomendado en reportes de negocio y el riesgo que conlleva cada uno, de modo que puedas elegir el atributo de resalte adecuado para cada mensaje.</p>
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 1</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Atributos preatentivos, uso recomendado en reportes de negocio y riesgo asociado</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead><tr><th><strong>Atributo</strong></th><th><strong>Qué permite detectar de inmediato</strong></th><th><strong>Uso recomendado</strong></th><th><strong>Riesgo si se usa mal</strong></th></tr></thead>
+          <tbody>
+            <tr><td><strong>Matiz del color</strong></td><td>Un elemento de categoría distinta o un valor fuera de norma</td><td>Resaltar una sola categoría o alerta; agrupar categorías (máximo cinco a siete)</td><td>Muchos matices saturados compiten entre sí y anulan el resalte</td></tr>
+            <tr><td><strong>Intensidad o luminancia</strong></td><td>Diferencias de magnitud ordenadas (claro a oscuro)</td><td>Codificar intensidad de un indicador en mapas de calor o escalas ordinales</td><td>Diferencias sutiles no se distinguen; depende de la calidad de la pantalla o impresión</td></tr>
+            <tr><td><strong>Tamaño</strong></td><td>El elemento mayor o menor del conjunto</td><td>Enfatizar la cifra principal de un tablero; codificar magnitud aproximada</td><td>Se sobrestima o subestima la proporción real; no sirve para comparaciones finas</td></tr>
+            <tr><td><strong>Posición</strong></td><td>Dónde se ubica un elemento respecto de una referencia</td><td>Ordenar barras o puntos de mayor a menor; situar la cifra clave arriba a la izquierda</td><td>Una posición arbitraria sugiere un orden que los datos no tienen</td></tr>
+            <tr><td><strong>Orientación</strong></td><td>Una línea o barra que apunta en dirección distinta</td><td>Indicar tendencia con flechas o pendientes</td><td>Pendientes exageradas por la escala inducen alarma injustificada</td></tr>
+            <tr><td><strong>Aislamiento</strong></td><td>Un elemento separado del grupo</td><td>Destacar un valor atípico o una excepción</td><td>Separar elementos sin motivo fragmenta la comparación</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota" style="font-style:normal;"><em>Nota.</em> Los atributos se procesan en paralelo cuando un solo elemento difiere del resto; la combinación de dos atributos para identificar un elemento exige búsqueda consciente. Adaptada de Healey y Enns (2012) y Franconeri et al. (2021).</p>
+      </figure>
+      <p data-reveal>La <strong>Tabla 1</strong> muestra una regularidad que conviene retener: los atributos más potentes para dirigir la atención son también los que más fácilmente distorsionan una lectura cuando se usan sin criterio. El color que resalta una alerta es el mismo que, repartido entre doce categorías, convierte el gráfico en un ruido uniforme; el tamaño que enfatiza la cifra principal es el mismo que, aplicado a burbujas, hace que un valor parezca el doble de otro cuando solo es un tercio mayor. La implicación profesional es que destacar es una decisión de responsabilidad, no de estética, porque orienta la conclusión de quien mira.</p>
+      <p data-reveal>De ahí que el criterio para jerarquizar deba vincularse con el mensaje y no con la preferencia. Un método sencillo, aplicable a cualquier lámina, consta de cuatro pasos.</p>
+      <ol class="ova-numerada ova-numerada--cuadro" data-reveal>
+        <li><div>Primero, formula en una frase qué debe concluir quien mire el gráfico; si no puedes formularla, todavía no sabes qué destacar.</div></li>
+        <li><div>Segundo, decide un único elemento de resalte y un único atributo para resaltarlo, preferentemente color o posición.</div></li>
+        <li><div>Tercero, neutraliza el resto: tonos grises, etiquetas sin énfasis, sin decoración.</div></li>
+        <li><div>Cuarto, verifica con la prueba de los cinco segundos: muestra la lámina a alguien ajeno al análisis durante ese tiempo y pídele que diga qué vio primero; si no coincide con tu mensaje, la jerarquía está mal construida.</div></li>
+      </ol>
+      <p data-reveal>El error más frecuente en este terreno es destacar varias cosas a la vez. Ocurre porque cada área que contribuye al reporte considera importante su propio indicador, y el resultado es una lámina en la que todo compite. La consecuencia es doble: el lector no identifica el mensaje y, peor aún, suele fijarse en el elemento más llamativo aunque sea el menos relevante. Se detecta con la prueba de los cinco segundos y se previene con una regla simple: un mensaje por gráfico, un resalte por mensaje. El criterio de aceptación de una jerarquía visual es, por tanto, verificable: una persona sin contexto debe poder señalar el elemento principal en el primer vistazo y enunciar en una frase lo que ese elemento comunica.</p>
+      <p data-reveal>Hay, por último, una frontera que este subtema deja planteada y que retomarás más adelante al evaluar la integridad de las representaciones: dirigir la atención es legítimo cuando el elemento destacado es, efectivamente, el relevante para la decisión; se convierte en manipulación cuando el resalte oculta o minimiza información que cambiaría la conclusión.</p>
+      <div class="ova-banner" data-reveal><p class="ova-banner__frase">La percepción explica por qué un resalte funciona; <strong>el juicio profesional decide si debe usarse</strong>.</p></div>
+      <p data-reveal>Con esta base, el siguiente paso consiste en examinar los atributos visuales no como mecanismos de atención, sino como canales que codifican los valores de una variable.</p>
+      <section class="up-seccion" id="tema1-2" data-reveal>
+        <h2 class="up-seccion__titulo">1.2 Variables y canales visuales</h2>
+      </section>
+
+      <p data-reveal>Cuando construyes un gráfico, lo que haces en esencia es traducir cada variable de tus datos a una propiedad visual. Las ventas mensuales se vuelven alturas de barras; las regiones, colores; el margen, el tamaño de un punto. Esa traducción tiene un vocabulario propio que conviene manejar con precisión, porque no todas las propiedades visuales transmiten la información con la misma fidelidad. Este subtema desarrolla ese vocabulario y, sobre todo, el criterio para decidir qué propiedad asignar a cada variable.</p>
+      <p data-reveal>La literatura de visualización distingue dos componentes en cualquier gráfico.</p>
+      <h3 class="ova-rotulo" data-reveal>Los dos componentes de cualquier gráfico</h3>
+      <div class="ova-tarjetas ova-tarjetas--centradas" data-reveal>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__avatar"><iconify-icon icon="mdi:shape-outline"></iconify-icon></div>
+          <div class="ova-tarjeta__cuerpo"><h4><strong>Marcas</strong></h4><p>Las marcas son los elementos geométricos que representan cada dato: un punto, una línea, una barra, un área.</p></div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__avatar"><iconify-icon icon="mdi:equalizer"></iconify-icon></div>
+          <div class="ova-tarjeta__cuerpo"><h4><strong>Canales visuales</strong></h4><p>Los canales visuales son las propiedades de esas marcas que varían para codificar valores: la posición en un eje, la longitud, el ángulo, el área, el matiz del color, la luminancia, la forma, la orientación y la textura (Munzner, 2014).</p></div>
+        </div>
+      </div>
+      <p data-reveal>En términos sencillos, la marca es el objeto y el canal es la propiedad del objeto que cambia con el dato. Cuando en un gráfico de dispersión cada cliente es un punto, la marca es el punto; su posición horizontal codifica la antigüedad, su posición vertical codifica el gasto y su color codifica el canal de compra.</p>
+      <p data-reveal>Lo decisivo es que <strong>los canales difieren en precisión</strong>. Cleveland y McGill (1984) demostraron experimentalmente que las personas estiman con mayor exactitud las diferencias entre valores cuando estos se codifican como posiciones sobre una escala común; la exactitud disminuye al pasar a posiciones sobre escalas no alineadas, luego a longitudes, después a ángulos y pendientes, a continuación a áreas y, finalmente, a volúmenes y a intensidades de color. Investigaciones posteriores han confirmado y matizado esa jerarquía, y hoy constituye uno de los pocos resultados de la disciplina con respaldo empírico sólido y estable (Franconeri et al., 2021). La explicación es técnica pero intuitiva: nuestro sistema visual juzga alineaciones y longitudes con referencia a un eje, mientras que para áreas y colores no dispone de una referencia estable y tiende a comprimir las diferencias grandes y a exagerar las pequeñas.</p>
+      <p data-reveal>Conviene distinguir además dos familias de canales según el tipo de variable que pueden codificar.</p>
+      <h3 class="ova-rotulo" data-reveal>Dos familias de canales visuales</h3>
+      <div class="ova-vs" data-reveal>
+        <div class="ova-vs__card"><span class="ova-vs__card-tag"><strong>Canales de magnitud</strong></span><p>Los canales de magnitud, como la posición, la longitud y la luminancia, representan cantidades y órdenes: permiten decir cuánto más o cuánto menos.</p></div>
+        <div class="ova-vs__divider">VS</div>
+        <div class="ova-vs__card ova-vs__card--alt"><span class="ova-vs__card-tag"><strong>Canales de identidad</strong></span><p>Los canales de identidad, como el matiz del color, la forma y la textura, representan categorías: permiten decir cuál es cuál, pero no cuánto.</p></div>
+      </div>
+      <p data-reveal>Asignar un canal de identidad a una magnitud, como representar el nivel de ventas con formas distintas, o un canal de magnitud a una categoría, como ordenar regiones por altura de barra cuando no hay cantidad que ordenar, produce gráficos que el lector interpreta mal porque el canal sugiere una relación que los datos no tienen.</p>
+      <p data-reveal>Esta es la regla que gobierna la asignación de canales y de la que depende la validez de casi cualquier comparación visual, por lo que es importante tenerla presente cada vez que una cifra deba compararse con otra para sostener una decisión.</p>
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--importante">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-circle-outline"></iconify-icon></span>
+          <div><h4 class="ova-destacado__titulo"><strong>Importante</strong></h4><p>Cuando la comparación entre valores importa para la decisión, codifica la magnitud con posición o longitud sobre una escala común; reserva el área, el ángulo y el color para comunicar magnitudes aproximadas o para identificar categorías. Un canal poco preciso no es un error en sí mismo, pero sí lo es usarlo donde la audiencia necesita distinguir diferencias pequeñas.</p></div>
+        </div>
+      </div>
+      <p data-reveal>¿Sabías que el cerebro humano distorsiona las áreas y colores, pero lee posiciones con casi perfecta exactitud? Escucha este episodio para descubrir cómo traducir tus datos a propiedades visuales y elegir el canal más preciso antes de revisar la tabla.</p>
+      <section class="ova-episodio" data-reveal>
+        <div class="ova-episodio__cabecera">
+          <div class="ova-episodio__portada"><iconify-icon icon="mdi:microphone-outline" aria-hidden="true"></iconify-icon></div>
+          <div>
+            <span class="ova-episodio__eyebrow">Pódcast</span>
+            <h3 class="ova-episodio__titulo">La física del dato: eligiendo el canal visual correcto</h3>
+            <p class="ova-episodio__conductor">Con Valeria y Mariano</p>
+          </div>
+        </div>
+      <p class="ova-llamado"><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span><span>Haz clic en el botón de reproducir para conocer sobre el tema.</span></p>
+        <audio data-ova-plyr preload="metadata" aria-label="La física del dato: eligiendo el canal visual correcto"><source src="assets/audio/01_pod_analiticadescriptivayvisualizaciondedatos.mp3" type="audio/mpeg"></audio>
+        <details class="ova-episodio__transcripcion">
+          <summary>Leer transcripción del pódcast</summary>
+          <div class="ova-episodio__texto">
+            <p><strong>Valeria:</strong> Hola a todos. Bienvenidos a un nuevo episodio. Hoy vamos a abordar una decisión central que enfrenta todo analista antes de construir un reporte: cómo traducir los datos en propiedades visuales sin perder precisión por el camino.</p>
+            <p><strong>Mariano:</strong> Así es, Valeria. Muchas veces pensamos en el gráfico final, pero olvidamos que una representación visual es, en el fondo, un proceso de traducción. Las ventas mensuales se transforman en alturas de barras; las regiones, en colores; o el margen, en el tamaño de un punto. La pregunta de fondo es: ¿todas esas propiedades transmiten la información con la misma fidelidad?</p>
+            <p><strong>Valeria:</strong> Para responder eso conviene aclarar dos conceptos fundamentales: las marcas y los canales visuales. La marca es el objeto geométrico que representa el dato, como un punto, una línea, una barra o un área. El canal visual es la propiedad de esa marca que cambia según el valor: la posición en un eje, la longitud, el ángulo, la luminancia o el matiz del color.</p>
+            <p><strong>Mariano:</strong> Exacto. Y lo crucial aquí es que los canales no miden con la misma exactitud. La evidencia experimental demuestra que el sistema visual humano juzga con muchísima más precisión las diferencias de valor cuando están codificadas como posiciones sobre una escala común o como longitudes. Cuando pasamos a ángulos, áreas o intensidades de color, la exactitud decae notablemente.</p>
+            <p><strong>Valeria:</strong> O sea que nuestro cerebro tiende a comprimir o distorsionar diferencias cuando juzga áreas o colores, porque no cuenta con una referencia o un eje común alineado.</p>
+            <p><strong>Mariano:</strong> Totalmente. Por eso clasificamos los canales en dos grandes familias. Por un lado están los canales de magnitud, como la posición, la longitud y la luminancia, que responden a la pregunta «¿cuánto más o cuánto menos?» Por otro lado están los canales de identidad, como el matiz de color o la forma, que solo responden a «¿cuál es cuál?»</p>
+            <p><strong>Valeria:</strong> Y ahí es donde ocurren los errores habituales en las presentaciones directivas, ¿verdad? Asignar un canal de identidad a una cantidad, o usar un canal poco preciso cuando la audiencia necesita distinguir diferencias sutiles.</p>
+            <p><strong>Mariano:</strong> Justo ahí. Si necesitas comparar la participación de seis líneas de negocio donde la diferencia entre el doce y el catorce por ciento define una inversión, usar un gráfico de pastel obliga al lector a juzgar ángulos, que es un canal impreciso. En cambio, un gráfico de barras ordenadas convierte esa misma magnitud en longitudes sobre un eje, permitiendo ver el orden y la diferencia de inmediato.</p>
+            <p><strong>Valeria:</strong> ¿Significa eso que el color o el área son malas opciones?</p>
+            <p><strong>Mariano:</strong> Para nada. Tienen su lugar. El área en un mapa de burbujas o la luminancia en un mapa de calor son excelentes para comunicar magnitudes aproximadas o dar una visión general. El problema surge cuando usamos un canal de baja precisión en una situación donde la decisión depende de estimar valores exactos.</p>
+            <p><strong>Valeria:</strong> En definitiva, no se trata de elegir una representación por estética o por lo que el software ofrece por defecto, sino por el nivel de precisión que requiere la pregunta de negocio. Asignar la magnitud más importante al canal más preciso disponible es la regla que garantiza que el análisis sostenga decisiones válidas.</p>
+            <p><strong>Mariano:</strong> Así es. La próxima vez que vayas a construir una visualización, repasa tus variables y asegúrate de que la propiedad visual elegida haga justicia a la decisión en juego. ¡Nos escuchamos en el próximo episodio!</p>
+            <p>Fin del podcast</p>
+          </div>
+        </details>
+      </section>
+      <p data-reveal>La regla anterior explica por qué un gráfico de barras ordenado supera a un gráfico de pastel cuando hay que comparar la participación de seis líneas de producto, y por qué un mapa de burbujas puede ser aceptable para dar una visión general de la distribución territorial de clientes, donde nadie necesita saber si un estado tiene 12&nbsp;% o 14&nbsp;%. El canal no se elige por su atractivo, sino por el nivel de precisión que la decisión exige. Para facilitar esa elección, la <strong>Tabla 2</strong> ordena los canales de mayor a menor precisión y señala el tipo de variable que cada uno codifica bien, un gráfico típico y las condiciones en las que conviene evitarlo.</p>
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 2</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Canales visuales ordenados por precisión perceptual y condiciones de uso</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead><tr><th><strong>Canal visual</strong></th><th><strong>Tipo de variable que codifica bien</strong></th><th><strong>Precisión</strong></th><th><strong>Gráfico típico</strong></th><th><strong>Cuándo evitarlo</strong></th></tr></thead>
+          <tbody>
+            <tr><td><strong>Posición sobre escala común</strong></td><td>Cuantitativa y ordinal</td><td>Muy alta</td><td>Gráfico de puntos, dispersión, líneas</td><td>Cuando hay más de ocho a diez series superpuestas</td></tr>
+            <tr><td><strong>Posición sobre escalas no alineadas</strong></td><td>Cuantitativa</td><td>Alta</td><td>Pequeños múltiplos</td><td>Cuando las escalas difieren entre paneles sin advertirlo</td></tr>
+            <tr><td><strong>Longitud</strong></td><td>Cuantitativa (razón)</td><td>Alta</td><td>Barras y columnas</td><td>Cuando el eje no parte de cero</td></tr>
+            <tr><td><strong>Ángulo y pendiente</strong></td><td>Cuantitativa</td><td>Media</td><td>Pastel; líneas de tendencia</td><td>Cuando hay más de tres o cuatro partes o pendientes similares</td></tr>
+            <tr><td><strong>Área</strong></td><td>Cuantitativa aproximada</td><td>Media-baja</td><td>Burbujas, <em>treemap</em></td><td>Cuando el lector debe distinguir diferencias menores al 20&nbsp;%</td></tr>
+            <tr><td><strong>Luminancia (claro-oscuro)</strong></td><td>Ordinal y cuantitativa aproximada</td><td>Media-baja</td><td>Mapas de calor, coropletas</td><td>Cuando se requiere leer valores exactos</td></tr>
+            <tr><td><strong>Matiz del color</strong></td><td>Categórica (nominal)</td><td>Baja para magnitud; alta para identidad</td><td>Series por categoría</td><td>Cuando hay más de siete categorías o lectores con daltonismo sin redundancia</td></tr>
+            <tr><td><strong>Forma y textura</strong></td><td>Categórica</td><td>Baja</td><td>Marcadores en dispersión</td><td>Cuando las categorías son muchas o las marcas pequeñas</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota" style="font-style:normal;"><em>Nota.</em> El orden de precisión sigue los resultados experimentales de Cleveland y McGill (1984), confirmados en revisiones posteriores; la columna de uso recoge criterios de práctica profesional. Adaptada de Cleveland y McGill (1984), Munzner (2014) y Franconeri et al. (2021).</p>
+      </figure>
+      <p data-reveal>La lectura de conjunto de la tabla ofrece una guía operativa: las dos primeras filas resuelven la mayoría de las comparaciones que un comité directivo necesita, la longitud es la alternativa robusta cuando se requiere un gráfico familiar, y los canales de la mitad inferior sirven para contextualizar o para identificar, no para comparar con precisión. Observa también que la columna de condiciones no prohíbe ningún canal; condiciona su uso a la pregunta y a la audiencia, que es exactamente el tipo de criterio que un analista debe poder explicar cuando un directivo pide un gráfico de pastel.</p>
+      <p data-reveal>El color merece una consideración adicional porque es el canal más usado y el que más barreras genera. Una proporción relevante de la población tiene alguna deficiencia en la percepción del color, en particular en la distinción entre rojo y verde, lo que convierte la pareja más habitual de los tableros, verde para bien y rojo para mal, en una codificación que una parte de la audiencia no puede leer. Las pautas internacionales de accesibilidad establecen que el color no debe ser el único medio para transmitir información (World Wide Web Consortium [W3C], 2023). En la práctica, esto se resuelve con redundancia: el color acompaña a una etiqueta, a una posición o a un símbolo, nunca va solo. Esta condición, que aquí aparece como regla de codificación, reaparecerá más adelante como criterio de integridad visual.</p>
+      <p data-reveal>Con el vocabulario y la jerarquía de precisión claros, el procedimiento para asignar canales a variables puede formularse en cuatro movimientos. Primero, enumera las variables que intervienen en la pregunta y clasifícalas: cuáles son magnitudes, cuáles categorías, cuáles tiempo. Segundo, asigna la magnitud más importante para la decisión al canal más preciso disponible, normalmente la posición en un eje. Tercero, asigna las categorías a canales de identidad, con un máximo de cinco a siete valores distinguibles, o conviértelas en posiciones si son más. Cuarto, verifica que ningún canal codifique dos cosas a la vez y que la codificación más importante sea la más precisa. Si al terminar la variable decisiva quedó en el área o en el color, reconsidera.</p>
+      <p data-reveal>Un ejemplo transferible ayuda a fijar el método. Una empresa de logística quiere comparar el margen de siete líneas de servicio. El reporte anterior usaba un pastel con siete porciones y un tono por línea; nadie podía decir si la línea de refrigerados superaba a la de carga seca, porque las porciones eran similares y el ángulo es un canal impreciso. La misma información como barras horizontales ordenadas de mayor a menor, con la línea de interés en color y las demás en gris, permite ver el orden completo y la diferencia exacta. Nada cambió en los datos; cambió el canal.</p>
+      <p data-reveal>La <strong>Figura 2</strong> es una representación que contrasta las dos versiones del reporte de márgenes descritas en el ejemplo.</p>
+      <figure class="ova-figura ova-figura--plana ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/02_fig_analiticadescriptivayvisualizaciondedatos.webp" alt="El margen de siete líneas de servicio en dos versiones. Antes: un pastel con siete porciones parecidas. Después: barras horizontales ordenadas, con Refrigerados primero y resaltada, y Carga consolidada al final." loading="lazy" decoding="async" width="1600" height="705">
+        <figcaption class="ova-figura__leyenda"><strong>Figura 2</strong><br><em>El mismo margen de siete líneas de servicio representado con un pastel y con barras ordenadas</em></figcaption>
+      </figure>
+      <p data-reveal>El error frecuente que este ejemplo ilustra es asignar el canal por costumbre del software, que ofrece el pastel como primera opción para composiciones. El criterio de aceptación es directo: un lector debe poder reconstruir el orden de las categorías y estimar las diferencias relevantes sin leer las etiquetas numéricas.</p>
+      <p data-reveal>Queda una pieza que la asignación de canales presupone y que todavía no has examinado: la naturaleza de la variable y la escala sobre la que se mide. Codificar una magnitud con posición es correcto solo si la escala del eje conserva las relaciones entre los valores. De eso trata el siguiente subtema.</p>
+      <section class="up-seccion" id="tema1-3" data-reveal>
+        <h2 class="up-seccion__titulo">1.3 Escalas y codificación</h2>
+      </section>
+
+      <p data-reveal>La mayoría de los errores de interpretación que un analista comete sin notarlo no provienen del gráfico elegido, sino de lo que ocurre antes: una variable mal clasificada, una base de cálculo inconsistente, un eje cuyo rango altera las proporciones. Este subtema examina esa capa previa, en la que el tipo de dato, la escala de medición y la codificación gráfica deben corresponderse para que la comparación visual sea válida.</p>
+      <figure class="ova-foto-ancha up-foto-ancha" data-reveal><img src="assets/img/curso/03_img_analiticadescriptivayvisualizaciondedatos.webp" alt="Una mujer con un lápiz en la mano observa en su monitor un gráfico de barras y uno de pastel." loading="lazy" decoding="async" width="1600" height="591"><figcaption>Clasificar las variables y declarar la escala es lo que hace válida una comparación visual.</figcaption></figure>
+      <p data-reveal>El punto de partida es la clasificación de las variables según su escala de medición, un marco que la psicometría formuló hace décadas y que la analítica de negocios sigue utilizando porque determina qué operaciones tienen sentido con cada dato (Stevens, 1946).</p>
+      <h3 class="ova-rotulo" data-reveal>Cuatro escalas de medición de las variables</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span><span>Selecciona cada pestaña para conocer el contenido.</span></p>
+      <div class="ova-tabs ova-tabs--pildoras" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><iconify-icon icon="mdi:tag-multiple-outline"></iconify-icon> <strong>Nominal</strong></button>
+          <button class="ova-tabs__btn"><iconify-icon icon="mdi:podium"></iconify-icon> <strong>Ordinal</strong></button>
+          <button class="ova-tabs__btn"><iconify-icon icon="mdi:chart-line-variant"></iconify-icon> <strong>De intervalo</strong></button>
+          <button class="ova-tabs__btn"><iconify-icon icon="mdi:ruler"></iconify-icon> <strong>De razón</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><p>Una variable nominal distingue categorías sin orden, como la región o el canal de venta; con ella solo cabe contar y comparar frecuencias.</p></div>
+          <div class="ova-tabs__panel"><p>Una variable ordinal establece un orden sin distancias iguales, como un nivel de satisfacción de uno a cinco; con ella cabe ordenar y calcular medianas, pero el promedio es discutible porque la distancia entre tres y cuatro no es necesariamente igual a la distancia entre cuatro y cinco.</p></div>
+          <div class="ova-tabs__panel"><p>Una variable de intervalo tiene distancias iguales pero un cero arbitrario, como la temperatura en grados Celsius; admite sumas y promedios, pero no razones.</p></div>
+          <div class="ova-tabs__panel"><p>Una variable de razón tiene cero absoluto, como las ventas o el número de clientes, y admite todas las operaciones, incluida la afirmación de que un valor es el doble de otro.</p></div>
+        </div>
+      </div>
+      <p data-reveal>A estas cuatro conviene añadir, por su presencia constante en los reportes de negocio, la variable temporal, que combina orden y distancias iguales y exige representaciones que respeten la secuencia. La utilidad de esta clasificación es inmediata: te dice qué puedes afirmar con los datos y, por tanto, qué puede mostrar el gráfico. Un código postal es un número, pero es una variable nominal; promediar códigos postales no significa nada, y colocarlos en un eje continuo sugiere una proximidad que no existe. El reflejo profesional consiste en preguntar, antes de graficar, qué tipo de variable es cada columna de la base, sin dejarse guiar por si contiene números o texto.</p>
+      <p data-reveal>La segunda capa es la <strong>escala del gráfico</strong>, es decir, la regla que transforma los valores de la variable en posiciones sobre el eje.</p>
+      <h3 class="ova-rotulo" data-reveal>Cuatro escalas del eje de un gráfico</h3>
+      <div class="ova-tarjetas" data-reveal>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:chart-line"></iconify-icon></div>
+            <h4><strong>Escala lineal</strong></h4>
+            <p>La escala lineal asigna distancias iguales a diferencias iguales y es la adecuada para la mayoría de las magnitudes de negocio.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:math-log"></iconify-icon></div>
+            <h4><strong>Escala logarítmica</strong></h4>
+            <p>La escala logarítmica asigna distancias iguales a razones iguales y resulta apropiada cuando los valores abarcan varios órdenes de magnitud o cuando interesa el crecimiento porcentual; su riesgo es que, sin advertencia, hace parecer pequeñas diferencias enormes.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:tag-multiple-outline"></iconify-icon></div>
+            <h4><strong>Escala categórica</strong></h4>
+            <p>La escala categórica ordena las clases en el eje y plantea la pregunta de en qué orden colocarlas: alfabético rara vez, por magnitud casi siempre, por un orden natural cuando la variable es ordinal.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:calendar-month-outline"></iconify-icon></div>
+            <h4><strong>Escala temporal</strong></h4>
+            <p>La escala temporal exige intervalos regulares y continuidad; un eje de meses que omite un mes sin dejar hueco deforma la tendencia.</p>
+          </div>
+        </div>
+      </div>
+      <p data-reveal>Aquí se articula una regla técnica que distingue a los gráficos de barras de los de puntos y líneas, y que suele discutirse sin precisión. Una barra codifica el valor con su longitud, y la longitud se percibe desde la base; por ello <strong>el eje de un gráfico de barras debe comenzar en cero</strong>, pues de lo contrario la proporción entre barras no corresponde a la proporción entre valores. Un punto o una línea codifican el valor con su posición, y la posición se percibe respecto del eje, no desde la base; por ello un gráfico de líneas puede usar un rango acotado que resalte variaciones pequeñas, siempre que el rango se declare con claridad (Wilke, 2019).</p>
+      <p data-reveal>La <strong>Figura 3</strong> es una representación que muestra la diferencia entre codificar un valor con longitud y codificarlo con posición.</p>
+      <figure class="ova-figura ova-figura--plana ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/03_fig_analiticadescriptivayvisualizaciondedatos.webp" alt="Tres gráficos con siete valores cada uno. Barras con eje desde 0, correcto: la longitud se percibe desde la base. Barras con eje desde 8, incorrecto: la diferencia parece mayor. Línea con eje desde 8, indicado y correcto: la posición se percibe respecto del eje." loading="lazy" decoding="async" width="1600" height="660">
+        <figcaption class="ova-figura__leyenda"><strong>Figura 3</strong><br><em>Longitud y posición: cuándo el eje debe empezar en cero</em></figcaption>
+      </figure>
+      <p data-reveal>Esta distinción, que es consecuencia directa de la jerarquía de canales del subtema anterior, resuelve buena parte de las discusiones sobre ejes truncados: no está prohibido acotar un eje; está prohibido acotarlo cuando el canal es la longitud o cuando no se informa.</p>
+      <p data-reveal>Fija esta comprobación como paso previo a cualquier elección de gráfico: evita la mayor parte de las comparaciones inválidas que después resultan difíciles de corregir.</p>
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--importante">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-circle-outline"></iconify-icon></span>
+          <div><h4 class="ova-destacado__titulo"><strong>Importante</strong></h4><p>Antes de elegir el gráfico, verifica qué operaciones admite la variable y qué escala conserva sus relaciones: las categorías se cuentan, los ordinales se ordenan, las magnitudes se comparan y se dividen. Una barra codifica longitud y exige eje desde cero; un punto o una línea codifican posición y admiten un rango acotado solo si queda declarado.</p></div>
+        </div>
+      </div>
+      <p data-reveal>La consecuencia práctica de esta regla se aprecia en los reportes que combinan varias escalas. El doble eje, en el que ventas y margen comparten un mismo gráfico con dos escalas verticales, es un caso recurrente: la intersección de las dos líneas, que los lectores interpretan como un momento significativo, es un artefacto que depende de dónde se fijó cada escala y puede moverse a voluntad. Los pequeños múltiplos con escalas distintas en cada panel son otro: el lector asume que los paneles son comparables y concluye que dos regiones tuvieron un comportamiento similar cuando una creció diez veces más que la otra. En ambos casos la codificación es técnicamente posible y el gráfico es correcto en sentido mecánico, pero la comparación que induce es inválida.</p>
+      <p data-reveal>Para apoyar la decisión de codificación, la <strong>Tabla 3</strong> cruza el tipo de variable con la escala del eje y señala las codificaciones válidas y las que deben evitarse, con un ejemplo de negocio por fila.</p>
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 3</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Tipo de variable, escala de medición, codificaciones válidas y codificaciones que deben evitarse</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead><tr><th><strong>Tipo de variable</strong></th><th><strong>Ejemplo de negocio</strong></th><th><strong>Operaciones válidas</strong></th><th><strong>Codificación recomendada</strong></th><th><strong>Codificación que debe evitarse</strong></th></tr></thead>
+          <tbody>
+            <tr><td><strong>Nominal</strong></td><td>Región, canal de venta, categoría de producto</td><td>Contar, comparar frecuencias</td><td>Posición categórica ordenada por magnitud; matiz de color con pocas clases</td><td>Eje continuo; promedios; líneas que unen categorías</td></tr>
+            <tr><td><strong>Ordinal</strong></td><td>Nivel de satisfacción de 1 a 5; prioridad alta, media, baja</td><td>Ordenar, mediana, frecuencias por nivel</td><td>Posición en el orden natural; luminancia creciente</td><td>Promedios sin advertencia; matices sin orden</td></tr>
+            <tr><td><strong>Intervalo</strong></td><td>Temperatura; índices con cero arbitrario</td><td>Sumar, promediar, diferencias</td><td>Posición sobre eje lineal con rango declarado</td><td>Barras desde cero cuando el cero no significa ausencia; razones</td></tr>
+            <tr><td><strong>Razón</strong></td><td>Ventas, unidades, clientes, margen</td><td>Todas, incluidas razones y porcentajes</td><td>Longitud desde cero; posición lineal; logarítmica si abarca órdenes de magnitud</td><td>Barras con eje truncado; área o volumen para comparaciones finas</td></tr>
+            <tr><td><strong>Temporal</strong></td><td>Mes de venta, fecha de entrega</td><td>Ordenar, calcular diferencias y tasas</td><td>Posición sobre eje temporal continuo y regular; líneas</td><td>Omitir periodos sin hueco; barras para series largas; pastel</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota" style="font-style:normal;"><em>Nota.</em> La fila de razón incluye los porcentajes; al compararlos, la base de cálculo debe ser la misma para todos los valores representados. Adaptada de Stevens (1946) y Wilke (2019).</p>
+      </figure>
+      <p data-reveal>La tabla deja ver que la decisión de codificación no depende solo del tipo de variable, sino del par formado por la variable y la pregunta. Las ventas por región, una variable de razón cruzada con una nominal, admiten barras desde cero ordenadas por magnitud; las mismas ventas a lo largo de 24 meses, cruzadas con una temporal, piden una línea sobre un eje continuo, y el eje puede acotarse si se declara. Lo que cambia entre ambas no es el dato de ventas, sino el canal que lo codifica y la escala que lo sostiene. Este razonamiento es el que un analista debe poder exponer cuando alguien le pregunta por qué no presentó la información con el gráfico que el software sugirió.</p>
+      <p data-reveal>Un aspecto que suele pasarse por alto es la base de los porcentajes. Dos áreas de la empresa de distribución del caso reportaban la participación del comercio electrónico: una sobre las ventas totales y otra sobre las ventas del canal detallista. Ambas cifras eran correctas; representarlas en el mismo gráfico sin declarar la base producía una comparación sin sentido. El procedimiento que previene este tipo de problema es una lista breve de verificación de la codificación: clasificar cada variable; definir la unidad y la base de cálculo; elegir la escala del eje y declararla; fijar el punto de inicio y el rango según el canal; etiquetar unidades y periodos. El error frecuente es saltar directamente de la base de datos al gráfico, y su detección más eficaz consiste en pedir a alguien que estime la razón entre dos valores a partir del gráfico y compararla con la razón real. El criterio de aceptación es que ambas coincidan dentro de un margen razonable para la decisión.</p>
+      <p data-reveal>Con la variable clasificada, la escala declarada y el canal asignado, estás en condiciones de responder la pregunta que la mayoría de las personas formula primero y que en realidad debe formularse al final: qué tipo de gráfico usar.</p>
+      <section class="up-seccion" id="tema1-4" data-reveal>
+        <h2 class="up-seccion__titulo">1.4 Selección del tipo de gráfico</h2>
+      </section>
+
+      <p data-reveal>Los catálogos de gráficos de las herramientas de inteligencia de negocios ofrecen decenas de opciones, y la tentación de elegir por variedad o por novedad es constante. Sin embargo, la selección de un tipo de gráfico es una consecuencia, no un punto de partida: se deriva de la pregunta analítica, del tipo de variables y del canal más preciso disponible. Este subtema organiza esa derivación en un método que puedas aplicar con cualquier herramienta y defender ante cualquier audiencia.</p>
+      <figure class="ova-foto-ancha up-foto-ancha" data-reveal><img src="assets/img/curso/04_img_analiticadescriptivayvisualizaciondedatos.webp" alt="Tres mujeres conversan en una mesa de reunión. En primer plano, una computadora portátil muestra varios gráficos." loading="lazy" decoding="async" width="1600" height="591"><figcaption>La elección del gráfico parte de la pregunta de negocio, no del catálogo del software.</figcaption></figure>
+      <p data-reveal>El primer paso es <strong>identificar la tarea analítica</strong> que el gráfico debe facilitar, porque los tipos de gráfico se agrupan por tarea y no por apariencia. Cinco tareas cubren casi todas las preguntas de negocio.</p>
+      <h3 class="ova-rotulo" data-reveal>Cinco tareas analíticas</h3>
+      <div class="ova-tarjetas" data-reveal>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:chart-bar"></iconify-icon></div>
+            <h4><strong>Comparar categorías</strong></h4>
+            <p>Comparar valores entre categorías: cuánto vendió cada región.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:chart-histogram"></iconify-icon></div>
+            <h4><strong>Describir una distribución</strong></h4>
+            <p>Describir la distribución de una variable: cómo se reparten los tickets de compra.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:chart-pie"></iconify-icon></div>
+            <h4><strong>Mostrar composición</strong></h4>
+            <p>Mostrar la composición de un total: qué parte de las ventas aporta cada canal.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:chart-scatter-plot"></iconify-icon></div>
+            <h4><strong>Examinar relaciones</strong></h4>
+            <p>Examinar la relación entre dos o más variables: si los clientes con más antigüedad compran más.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:chart-line"></iconify-icon></div>
+            <h4><strong>Seguir la evolución</strong></h4>
+            <p>Seguir la evolución en el tiempo: cómo cambió el margen en los últimos 24 meses.</p>
+          </div>
+        </div>
+      </div>
+      <p data-reveal>Cada tarea tiene una familia de gráficos adecuada, y dentro de cada familia la elección se refina con tres criterios: el número de categorías o series, la precisión que la decisión requiere y la familiaridad de la audiencia con la forma gráfica.</p>
+      <p data-reveal>Revisa a continuación las familias de gráficos que corresponden a cada una de estas tareas.</p>
+      <h3 class="ova-rotulo" data-reveal>Familias de gráficos según la tarea analítica</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span><span>Selecciona cada pestaña para conocer el contenido.</span></p>
+      <div class="ova-tabs" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><strong>Comparación</strong></button>
+          <button class="ova-tabs__btn"><strong>Distribución</strong></button>
+          <button class="ova-tabs__btn"><strong>Composición</strong></button>
+          <button class="ova-tabs__btn"><strong>Relación</strong></button>
+          <button class="ova-tabs__btn"><strong>Evolución</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><p>La familia de comparación está encabezada por las barras y los gráficos de puntos ordenados, que usan longitud y posición, los canales más precisos; cuando hay muchas categorías o varias dimensiones, los pequeños múltiplos, es decir, una serie de gráficos idénticos en escala y forma dispuestos en cuadrícula, permiten comparar sin superponer.</p></div>
+          <div class="ova-tabs__panel"><p>La familia de distribución se apoya en histogramas, diagramas de caja y gráficos de densidad, que revelan concentración, dispersión y valores extremos; su uso en el análisis exploratorio se desarrolla más adelante en el curso.</p></div>
+          <div class="ova-tabs__panel"><p>La familia de composición incluye barras apiladas, barras al cien por ciento, <em>treemaps</em> y gráficos de pastel; este último merece una nota.</p></div>
+          <div class="ova-tabs__panel"><p>La familia de relación se basa en el diagrama de dispersión, al que pueden añadirse tamaño y color para una tercera y cuarta variable, y en los mapas de calor para matrices de valores.</p></div>
+          <div class="ova-tabs__panel"><p>La familia de evolución usa líneas sobre un eje temporal, áreas cuando interesa el acumulado y gráficos de pendiente cuando se comparan solo dos momentos.</p></div>
+        </div>
+      </div>
+      <p data-reveal>La nota sobre el pastel es necesaria porque es el gráfico más solicitado por las audiencias ejecutivas y el más cuestionado por la evidencia. Codifica con ángulo y área, dos canales de precisión media o baja, por lo que las personas no distinguen bien porciones similares ni estiman con exactitud las proporciones. Eso no lo convierte en un gráfico prohibido: funciona cuando hay dos o tres partes, una de ellas claramente dominante, y la pregunta es si esa parte supera la mitad o se acerca a un tercio. Deja de funcionar cuando hay más de cuatro partes, cuando las porciones son parecidas o cuando el lector debe compararlas entre sí; en esos casos las barras ordenadas responden mejor. La regla profesional no es evitar el pastel, sino saber cuándo la pregunta lo tolera.</p>
+      <p data-reveal>Para apoyar la selección, la <strong>Tabla 4</strong> relaciona cada tarea analítica con las familias de gráfico recomendadas, las condiciones que las hacen adecuadas y los riesgos más frecuentes, de modo que la elección parta de la pregunta y no del catálogo.</p>
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 4</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Familias de gráfico según la tarea analítica, condiciones de uso y riesgos frecuentes</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead><tr><th><strong>Tarea analítica</strong></th><th><strong>Pregunta de negocio típica</strong></th><th><strong>Familias recomendadas</strong></th><th><strong>Condiciones de uso</strong></th><th><strong>Riesgo frecuente</strong></th></tr></thead>
+          <tbody>
+            <tr><td><strong>Comparar categorías</strong></td><td>¿Qué región o canal vendió más y cuánto más?</td><td>Barras ordenadas; gráfico de puntos; pequeños múltiplos</td><td>Eje desde cero en barras; orden por magnitud; una categoría resaltada</td><td>Orden alfabético; barras agrupadas con más de tres series</td></tr>
+            <tr><td><strong>Describir una distribución</strong></td><td>¿Cómo se reparten los tickets de compra?</td><td>Histograma; diagrama de caja; densidad</td><td>Elegir el ancho de clase; mostrar valores extremos</td><td>Promedio como único resumen; clases desiguales sin advertirlo</td></tr>
+            <tr><td><strong>Mostrar composición</strong></td><td>¿Qué parte del total aporta cada canal?</td><td>Barras apiladas; barras al cien por ciento; <em>treemap</em>; pastel con dos o tres partes</td><td>Pocas partes; total significativo; base declarada</td><td>Pastel con muchas porciones; apilados que impiden comparar partes intermedias</td></tr>
+            <tr><td><strong>Examinar relaciones</strong></td><td>¿Los clientes más antiguos compran más?</td><td>Dispersión; dispersión con tamaño y color; mapa de calor</td><td>Escalas declaradas; resaltar grupos; no inferir causalidad</td><td>Confundir correlación con causa; sobrecargar con cuatro variables</td></tr>
+            <tr><td><strong>Seguir la evolución</strong></td><td>¿Cómo cambió el margen en 24 meses?</td><td>Líneas; áreas para acumulados; gráfico de pendiente para dos momentos</td><td>Eje temporal continuo y regular; rango declarado; pocas series</td><td>Barras para series largas; líneas que unen categorías; doble eje</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota" style="font-style:normal;"><em>Nota.</em> Una misma pregunta puede combinar dos tareas, por ejemplo comparar la evolución de dos regiones; en ese caso se prioriza la tarea que sostiene la decisión. Adaptada de Wilke (2019), Schwabish (2021) y Microsoft (s.f.).</p>
+      </figure>
+      <p data-reveal>Lo que la tabla enseña, más allá de cada fila, es que la pregunta de negocio aparece siempre antes que la familia de gráfico. Si el comité pregunta qué región vendió más, la tarea es comparar y la familia es la de barras o puntos, sin importar cuántas opciones ofrezca el software. Si pregunta cómo cambió la venta, la tarea es seguir la evolución y la familia es la de líneas. Cuando la pregunta no está clara, el gráfico tampoco puede estarlo, y ese es el momento de volver al directivo con una pregunta en lugar de con una lámina.</p>
+      <p data-reveal>La audiencia introduce un matiz que la evidencia perceptual no resuelve por sí sola. Las formas gráficas poco familiares, como un diagrama de caja frente a un comité que nunca lo ha visto, exigen una breve explicación o pierden su ventaja de precisión; la literatura reciente insiste en que la efectividad de un gráfico depende tanto de la percepción como del conocimiento previo del lector (Franconeri et al., 2021). El criterio profesional es ponderar: cuando la precisión importa y la audiencia es técnica, se usa la forma más precisa; cuando la audiencia es ejecutiva y la precisión necesaria es moderada, se prefiere una forma familiar que conserve la validez de la comparación, por ejemplo barras en lugar de un gráfico de puntos, y se evita la forma familiar que la destruye, como un pastel de doce porciones.</p>
+      <p data-reveal>Todo lo anterior puede sintetizarse en un flujo de decisión que vas a utilizar repetidamente en el curso y en tu práctica profesional, desde la pregunta de negocio hasta la verificación del gráfico elegido contra una alternativa; la siguiente representación lo resume para que puedas consultarlo de un vistazo.</p>
+      <p data-reveal>El flujo convierte en procedimiento lo que hasta aquí eran criterios dispersos, y su valor está en el orden: la pregunta va primero y el gráfico va al final. La <strong>Figura 4</strong> lo representa de forma esquemática.</p>
+      <figure class="ova-figura ova-figura--plana ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/04_fig_analiticadescriptivayvisualizaciondedatos.webp" alt="Flujo de seis pasos: pregunta de negocio, tipo de variable y escala, tarea perceptual, canal visual, familia de gráfico y verificación con una alternativa. Una flecha regresa del último paso al primero si la alternativa responde con más precisión o claridad." loading="lazy" decoding="async" width="1600" height="660">
+        <figcaption class="ova-figura__leyenda"><strong>Figura 4</strong><br><em>Flujo de decisión visual: de la pregunta de negocio a la verificación del gráfico</em><br><em>Nota.</em> La flecha de retorno indica que la verificación puede devolver el proceso al inicio; el flujo se recorre tantas veces como preguntas deba responder el reporte. Adaptada de Cleveland y McGill (1984), Munzner (2014) y Wilke (2019).</figcaption>
+      </figure>
+      <p data-reveal>La <strong>verificación con una alternativa</strong>, el último paso del flujo, es el que distingue a un analista de un operador de software. Consiste en construir, aunque sea mentalmente, un segundo gráfico que responda la misma pregunta y preguntarse cuál permite ver la respuesta con más precisión y menos esfuerzo; si el segundo gana, se adopta. Un ejemplo transferible: una cadena de restaurantes necesita comparar la puntuación de satisfacción de seis sucursales. La primera opción, un gráfico de barras ordenado, funciona; la alternativa, un gráfico de puntos con una línea de referencia en la meta, muestra además cuáles sucursales están por encima o por debajo del objetivo, que es la decisión real. La alternativa gana porque incorpora la referencia que la decisión necesita.</p>
+      <p data-reveal>El error frecuente en la selección es elegir por hábito o por variedad: usar el gráfico que el software propone por defecto, o cambiar de forma gráfica en cada lámina para que el reporte no parezca monótono. La causa es comprensible, pues los catálogos invitan a explorar, pero la consecuencia es que el lector debe reaprender la lectura en cada página y pierde capacidad de comparación. Se detecta cuando una presentación muestra cinco formas distintas para cinco preguntas del mismo tipo. El criterio de aceptación de una selección es doble: la familia elegida corresponde a la tarea analítica, y ninguna alternativa razonable responde la misma pregunta con mayor precisión o menor esfuerzo de lectura.</p>
+      <p data-reveal>Un elemento del contexto profesional actual refuerza la necesidad de este criterio. Las plataformas de inteligencia de negocios incorporan asistentes generativos que sugieren visuales a partir de los tipos de datos del modelo y generan páginas de reporte a partir de una instrucción en lenguaje natural (Microsoft, s.f.); las previsiones del sector indican que esa capacidad se extenderá a buena parte del contenido analítico en los próximos años (Gartner, 2026). Esos asistentes conocen las variables, pero no la decisión; proponen un gráfico adecuado al tipo de dato, no necesariamente al propósito. La competencia que este subtema desarrolla no queda desplazada por la automatización; se convierte en la capacidad de supervisarla: recibir una propuesta, recorrer el flujo de decisión y aceptarla, ajustarla o rechazarla con razones. Ese es el enlace con el último subtema, dedicado a la relación entre propósito y representación.</p>
+      <section class="up-seccion" id="tema1-5" data-reveal>
+        <h2 class="up-seccion__titulo">1.5 Relación entre propósito analítico y representación</h2>
+      </section>
+
+      <p data-reveal>Hasta aquí has visto cómo se percibe un gráfico, cómo se codifican las variables, qué escalas hacen válida una comparación y cómo se selecciona la familia de gráfico. Falta el eslabón que da sentido a todo lo anterior: el propósito analítico, es decir, la pregunta de negocio y la decisión que el análisis debe apoyar. Este subtema examina cómo ese propósito determina el mensaje central, el nivel de detalle y la elección visual, y revisa casos en los que una representación técnicamente correcta resulta poco útil para decidir.</p>
+      <p data-reveal>El <strong>propósito analítico</strong> es la razón por la que se construye una representación. Formulado con claridad, toma la forma de una pregunta de negocio con una decisión asociada: no es lo mismo mostrar las ventas por región que responder en qué regiones debe concentrarse el esfuerzo comercial del próximo año. La primera formulación describe un conjunto de datos; la segunda describe una decisión. De la primera se deriva un gráfico que muestra todo; de la segunda, un gráfico que resalta lo que importa para esa decisión. Esta diferencia explica por qué muchos reportes correctos son inútiles: representan el conjunto de datos en lugar de la pregunta.</p>
+      <p data-reveal>Del propósito se deriva el <strong>mensaje central</strong>, que es la frase que el lector debe poder enunciar al ver la representación. Una práctica profesional consolidada consiste en convertir ese mensaje en el título del gráfico: en lugar de un título descriptivo como ventas por región, uno conclusivo como la región Centro acumula once meses de caída mientras las demás crecen (Knaflic, 2019; Schwabish, 2021). El título conclusivo obliga al analista a saber qué muestra el gráfico antes de presentarlo y orienta la lectura del directivo hacia la conclusión que los datos sostienen.</p>
+      <div class="ova-banner ova-banner--claro" data-reveal><p class="ova-banner__frase">Si no puedes escribir ese título, <strong>el gráfico todavía no está listo</strong>.</p></div>
+      <p data-reveal>El propósito determina también el <strong>nivel de detalle</strong>. Un comité que debe decidir entre regiones necesita datos por región, no el promedio nacional que oculta las diferencias ni el detalle por cliente que las ahoga. La granularidad temporal sigue la misma lógica: una decisión de planeación anual se apoya en meses o trimestres; una decisión operativa semanal, en días. Elegir el nivel de agregación es parte de la decisión visual, porque un gráfico puede ser correcto en su forma y erróneo en su detalle. Esta es la razón por la que un mismo conjunto de datos admite representaciones válidas distintas según la pregunta, y por la que la respuesta a la pregunta de qué debe pesar más, si la precisión perceptual, la familiaridad o la claridad, depende siempre del propósito.</p>
+      <p data-reveal>Conviene examinar con detenimiento los casos en los que la representación es correcta y, sin embargo, no sirve para decidir, porque son los más difíciles de detectar.</p>
+      <h3 class="ova-rotulo" data-reveal>Cuatro representaciones correctas que no sirven para decidir</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span><span>Despliega cada sección para conocer su contenido.</span></p>
+      <div class="ova-acordeon" data-reveal>
+        <div class="ova-acordeon__item is-open">
+          <button class="ova-acordeon__head"><span><strong>La tabla exhaustiva</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>El primero es la tabla exhaustiva: doscientas celdas exactas que nadie lee en una reunión; es correcta y es inútil para la decisión, aunque sea útil como respaldo.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>El gráfico que responde una pregunta distinta</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>El segundo es el gráfico que responde una pregunta distinta de la planteada: líneas de ventas mensuales por región cuando la decisión es sobre canales.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>El gráfico con el detalle equivocado</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>El tercero es el gráfico con el detalle equivocado: el promedio nacional de satisfacción cuando la decisión es cerrar una sucursal.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>El gráfico que muestra la respuesta</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>El cuarto es el gráfico que muestra la respuesta pero no la referencia: el margen del comercio electrónico sin la meta ni el margen de los otros canales, de modo que el lector no sabe si el valor es bueno o malo.</p></div></div>
+        </div>
+      </div>
+      <p data-reveal>En los cuatro casos el remedio es el mismo: volver al propósito y preguntar qué decisión debe apoyar la lámina.</p>
+      <p data-reveal>Dos tendencias del campo profesional inciden directamente en esta relación entre propósito y representación, y conviene analizarlas con las mismas dimensiones para no confundir su alcance. La primera es la analítica aumentada, ya mencionada, en la que asistentes generativos proponen visuales y resúmenes a partir de los datos (Gartner, 2026; Microsoft, s.f.). La segunda es la democratización de la analítica, es decir, la extensión de herramientas de autoservicio a perfiles no técnicos, que multiplica el número de personas que producen representaciones sin formación en percepción ni en escalas. La matriz de la <strong>Tabla 5</strong> las contrasta según su foco, su aporte, la tensión que introducen y la decisión profesional que exigen.</p>
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 5</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Matriz de tendencias y dimensiones de análisis: analítica aumentada y democratización de la analítica</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead><tr><th><strong>Dimensión</strong></th><th><strong>Analítica aumentada (asistentes generativos en herramientas de</strong> <strong><em>BI</em></strong><strong>)</strong></th><th><strong>Democratización de la analítica (autoservicio y perfiles no técnicos)</strong></th></tr></thead>
+          <tbody>
+            <tr><td><strong>Foco</strong></td><td>Automatizar la propuesta de visuales, páginas de reporte y resúmenes a partir de los datos</td><td>Ampliar quién produce análisis y representaciones dentro de la organización</td></tr>
+            <tr><td><strong>Aporte</strong></td><td>Reduce el tiempo de construcción; sugiere opciones que el analista puede no haber considerado</td><td>Acerca el análisis a quien conoce el negocio; reduce la dependencia de equipos centrales</td></tr>
+            <tr><td><strong>Tensión</strong></td><td>El asistente conoce los tipos de dato, no la decisión; puede proponer gráficos correctos para una pregunta que nadie formuló</td><td>Más representaciones con menos criterio perceptual y de escala; mayor riesgo de comparaciones inválidas en reportes directivos</td></tr>
+            <tr><td><strong>Decisión profesional</strong></td><td>Supervisar: recorrer el flujo de decisión visual sobre cada propuesta y aceptarla, ajustarla o rechazarla con razones</td><td>Establecer criterios y referencias compartidas: escalas declaradas, títulos conclusivos, canales por precisión</td></tr>
+            <tr><td><strong>Nivel de consolidación</strong></td><td>Actual y en expansión en las principales plataformas</td><td>Consolidada como tendencia del sector; eje del programa de formación</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota" style="font-style:normal;"><em>Nota.</em> Ambas tendencias aumentan la cantidad de representaciones que circulan en las organizaciones; ninguna sustituye el juicio sobre el propósito analítico. Adaptada de Gartner (2026) y Microsoft (s.f.).</p>
+      </figure>
+      <p data-reveal>La matriz muestra que las dos tendencias empujan en la misma dirección: más gráficos, producidos más rápido y por más personas. La consecuencia para tu perfil profesional no es que el criterio de selección pierda valor, sino que se vuelve el activo escaso. Quien sabe formular la pregunta, elegir el canal, declarar la escala y verificar la alternativa puede supervisar lo que los asistentes proponen y orientar lo que los equipos de autoservicio producen. Quien no lo sabe, acumula láminas.</p>
+      <p data-reveal>Para consolidar el criterio, conviene revisar cómo se aplica en una situación donde el propósito no viene dado y debe construirse. En la empresa de distribución del caso, la directora comercial pidió un inventario de preguntas antes que gráficos, y esa es exactamente la secuencia correcta: identificar las decisiones del comité, formular cada una como pregunta, determinar qué variables la sostienen y derivar de ahí la representación. El mismo método sirve fuera del caso: una dirección de recursos humanos que debe decidir dónde reforzar la capacitación no necesita un tablero con todas las métricas de talento, sino la respuesta a en qué áreas la brecha entre competencias requeridas y disponibles es mayor, que se representa con una comparación ordenada y una referencia.</p>
+      <p data-reveal>A continuación, analiza una situación en la que deberás aplicar la relación entre propósito analítico, tipo de variable y canal visual para decidir qué representación propondrías ante una solicitud directiva ambigua.</p>
+      <div class="ova-callout ova-callout--reflexion" data-reveal><div class="ova-callout__ico"><iconify-icon icon="mdi:comment-question-outline"></iconify-icon></div><div><span class="ova-callout__tag">Para reflexionar</span><p style="margin:8px 0 0;">El director general te pide un gráfico que muestre todo: ventas de 24 meses por tres regiones, tres canales y ocho categorías de producto. Antes de construir nada, formula dos preguntas de negocio distintas que esos datos podrían responder para una decisión del comité. Para cada una, indica qué variables intervienen y de qué tipo son, qué tarea analítica sostiene la decisión y qué familia de gráfico y canal propondrías, con una alternativa descartada y la razón perceptual del descarte.</p></div></div>
+      <p data-reveal>Si al resolver la situación anterior tu primera reacción fue elegir un gráfico, vuelve al inicio: la secuencia correcta empieza por la pregunta. Lo que la situación pone a prueba no es tu conocimiento de los tipos de gráfico, sino tu capacidad de convertir una solicitud vaga en preguntas con decisión asociada, y de derivar de cada una la representación con el canal más preciso que la audiencia tolere. Esa capacidad es la que la directora comercial del caso espera de ti y la que un comité directivo valora en un analista.</p>
+      <p data-reveal>El error frecuente de este tramo es representar el conjunto de datos en lugar de la pregunta, y ocurre por una razón organizacional más que técnica: quien solicita el gráfico suele describir los datos que tiene, no la decisión que enfrenta, y el analista toma la descripción como especificación. La consecuencia es la lámina que muestra todo y no responde nada. Se previene con una pregunta de vuelta: qué decidirá usted con esto. El criterio de aceptación de una representación alineada con su propósito es verificable por un tercero: una persona ajena al análisis debe poder enunciar, a partir del gráfico y su título, la decisión que apoya y la conclusión que sostiene.</p>
+      <p data-reveal>Con este subtema se cierra el circuito del tema: la percepción explica qué se ve primero, los canales y las escalas determinan qué comparaciones son válidas, la selección del tipo de gráfico deriva de la tarea analítica y el propósito gobierna todas las decisiones anteriores. La <strong>Figura 5</strong> es una representación que sintetiza ese circuito.</p>
+      <figure class="ova-figura ova-figura--plana ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/05_fig_analiticadescriptivayvisualizaciondedatos.webp" alt="Ciclo de cuatro pasos alrededor del propósito analítico: la percepción explica qué se ve primero; los canales y las escalas determinan qué comparaciones son válidas; la selección del tipo de gráfico deriva de la tarea analítica; el propósito gobierna todas las decisiones anteriores." loading="lazy" decoding="async" width="1600" height="824">
+        <figcaption class="ova-figura__leyenda"><strong>Figura 5</strong><br><em>El circuito del tema: de la percepción al propósito analítico</em></figcaption>
+      </figure>
+      <p data-reveal>Lo que sigue en el curso es aplicar estos criterios para explorar datos reales: cómo se descubren distribuciones, comparaciones, relaciones y anomalías cuando la pregunta todavía está abierta y el gráfico sirve para descubrir antes que para comunicar.</p>
+      <section class="up-seccion" id="tema1-6" data-reveal>
+        <h2 class="up-seccion__titulo">Conclusión</h2>
+      </section>
+
+      <p data-reveal>El aprendizaje principal de este tema puede enunciarse en una frase: la representación es una consecuencia de la pregunta, no un punto de partida. Antes de elegir un gráfico, un analista identifica la decisión que debe apoyar, clasifica las variables que intervienen, determina la tarea analítica, asigna la magnitud decisiva al canal más preciso y declara la escala que hace válida la comparación. Solo entonces selecciona la familia de gráfico, y aun así la verifica contra una alternativa.</p>
+      <p data-reveal>Los criterios desarrollados se relacionan entre sí de manera estricta. La percepción preatentiva fundamenta la regla de un resalte por mensaje; la jerarquía de precisión de los canales fundamenta la preferencia por la posición y la longitud cuando la comparación importa; la clasificación de las variables fundamenta qué operaciones y qué escalas son admisibles; y el propósito analítico fundamenta el mensaje central, el nivel de detalle y la elección final. Ninguno de estos criterios depende de una herramienta, y todos pueden explicarse a una audiencia directiva en términos de por qué un gráfico permite ver mejor la respuesta.</p>
+      <p data-reveal>En términos de decisiones profesionales, el tema te deja tres hábitos verificables: escribir el título conclusivo antes de construir el gráfico, comprobar que una persona ajena identifica el elemento principal en cinco segundos y preguntar qué decisión se tomará con la lámina antes de aceptar una solicitud. Las implicaciones alcanzan al contexto actual de las organizaciones, en el que asistentes generativos y herramientas de autoservicio multiplican los gráficos disponibles: el criterio de selección se convierte en la capacidad de supervisar y orientar esa producción.</p>
+      <p data-reveal>El tramo siguiente del curso utiliza estos mismos criterios con un propósito distinto: explorar datos para descubrir patrones, relaciones y anomalías cuando la pregunta aún no está cerrada. Allí verás que las familias de distribución, comparación y relación que aquí quedaron presentadas se convierten en instrumentos de diagnóstico, y que la disciplina de distinguir lo que los datos muestran de lo que sugieren empieza por elegir bien la representación.</p>
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li><div>Una visualización puede ser técnicamente correcta y, aun así, conducir a una mala decisión. ¿Qué criterios permiten detectar ese riesgo antes de presentar el análisis a una audiencia directiva?</div></li>
+        <li><div>Cuando el mismo conjunto de datos admite varias representaciones válidas, ¿qué debe pesar más en la decisión: precisión perceptual, familiaridad de la audiencia o claridad del mensaje?</div></li>
+        <li><div>¿En qué momento una simplificación visual deja de facilitar la comprensión y comienza a ocultar información relevante para la decisión?</div></li>
+      </ol>
+
+<!-- ova:extras -->
+<script src="assets/js/anterior.js"></script>

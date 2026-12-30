@@ -1,0 +1,20 @@
+/* Ajustes exclusivos de C3 · OVA 1. El motor y la piel de Panamericana no se tocan. */
+/* Los tres resultados de aprendizaje, separados entre sí */
+.ova-screen .ova-campo > p + p { margin-top: 14px; }
+/* La figura ampliada en el celular, a un tamaño en que se lee su letra */
+.ova-ampliada__lienzo img[src*="_fig_"] { width: 2000px; }
+/* Las direcciones largas de las referencias se parten en el celular en lugar de ensanchar la página */
+.up-referencias p { overflow-wrap: anywhere; }
+/* Aire bajo un bloque sin fondo cuando sigue texto corrido */
+.ova-screen .ova-campos + p { margin-top: 32px; }
+/* Leyenda de las figuras: cursiva solo donde el Word la trae */
+.ova-screen .ova-figura--plana > .ova-figura__leyenda { font-style: normal; }
+/* Botón «Anterior» de la barra de arriba (anterior.js) */
+.ova-topbar .ova-topbar__actions .ova-iconbtn.up-anterior { display: grid !important; }
+/* Comparativo de 1.1: el Word escribe primero el acierto y después el error */
+.c03-vs-acierto-error > .ova-vs__card:first-child { border-top-color: var(--success); }
+.c03-vs-acierto-error > .ova-vs__card--alt { border-top-color: var(--danger); }
+.c03-vs-acierto-error > .ova-vs__card:first-child .ova-vs__card-tag { background: color-mix(in srgb, var(--success) 12%, transparent); color: var(--success); }
+.c03-vs-acierto-error > .ova-vs__card--alt .ova-vs__card-tag { background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }
+.c03-vs-acierto-error > .ova-vs__card:first-child .ova-vs__card-tag::before { content: '✓  '; }
+.c03-vs-acierto-error > .ova-vs__card--alt .ova-vs__card-tag::before { content: '✕  '; }
